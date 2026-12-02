@@ -15,6 +15,7 @@
 - Ne lance jamais `d-helper.exe --install` ou `--uninstall` sur mon poste : je le fais moi-même. N'ouvre aucun dossier réel pendant les tests (utilise l'option cachée `--check`).
 
 ## Code
+- Documentation à jour en continu : chaque changement de fonction, variable, route, réglage ou procédure met à jour `README.md` ou la page de `docs/` concernée, dans le même push (D-OPS `docs/conventions.md`, section 15). Ces pages sont publiées dans D-WIKI.
 - Go, un seul exécutable `d-helper.exe`, Windows uniquement. Seule dépendance autorisée : `golang.org/x/sys`. Toute nouvelle dépendance se discute avec moi avant.
 - Commentaires et identifiants en anglais conforme à ASD-STE100 (Simplified Technical English). Référence : `docs/conventions.md` de D-OPS, section 12. Documentation et textes affichés à l'utilisateur en français.
 - Code propre à Windows dans les fichiers `*_windows.go` ; leur remplacement pour les tests sous Linux dans les fichiers `*_other.go` (`//go:build !windows`).

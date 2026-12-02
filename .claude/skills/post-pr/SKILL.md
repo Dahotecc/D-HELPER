@@ -17,11 +17,17 @@ Write the pull request text in French. Do not use em dashes or en dashes.
 
 1. Make sure that the current branch is `dev`. If it is not `dev`, stop and tell the user.
 2. Run `git fetch origin`. If `origin/dev` has commits that are not in local `dev`, stop and tell the user.
-3. If there are uncommitted changes, show them to the user. Commit them in atomic commits with the convention `<Domaine> : <description>`.
+3. Update the documentation of the repository. Refer to D-OPS `docs/conventions.md`, section 15.
+   - Read the changes of `origin/main..dev` and the uncommitted changes.
+   - For each new or changed function, variable, route, setting, procedure or server action, update `README.md` or the related page in `docs/`.
+   - Write the documentation in French. Use relative links. Do not use em dashes or en dashes.
+   - Commit the documentation changes with the domain `Doc`, in the same push as the code.
+   - D-WIKI (http://d-wiki.dht) shows all the `*.md` files of the `main` branch. `CLAUDE.md` and `.claude/` are not shown.
+4. If there are uncommitted changes, show them to the user. Commit them in atomic commits with the convention `<Domaine> : <description>`.
    - A change that the users can see gets a clear subject without a technical prefix. These subjects become the release notes.
    - A technical change uses `CI`, `Docker`, `Git`, `Doc`, `Santé`, `Sauvegarde`, `Config` or `Style`.
    - End each commit message with the `Co-Authored-By` trailer of the session.
-4. Make sure that no secret is in the commits of `origin/main..dev` (tokens, `.env`, `d-hub.config.json`, `pb_data`). If you find a secret, stop and tell the user.
+5. Make sure that no secret is in the commits of `origin/main..dev` (tokens, `.env`, `d-hub.config.json`, `pb_data`). If you find a secret, stop and tell the user.
 
 ## 2. Do the local checks
 
@@ -84,7 +90,7 @@ Body template (French):
 <release notes list, exactly as computed in step 4; "Aucune note visible" if the list is empty>
 
 ## Changements techniques
-<grouped list: Docker, CI, Config, code, documentation>
+<grouped list: Docker, CI, Config, code, documentation (name each updated page)>
 
 ## Actions manuelles avant le merge
 <Portainer variables to add or change, data migration, other; "Aucune" if none>
